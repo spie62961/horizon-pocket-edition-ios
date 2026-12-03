@@ -21,7 +21,7 @@ MOD = re.compile(r"([a-z0-9][a-z0-9_]{0,63})@([0-9A-Za-z][0-9A-Za-z.+_-]{0,31})"
 # say (the Worker's MAX_MODS, 28 where it runs): this only bounds what the workflow is handed, and
 # must not be under the service's number, or a build the service started fails at its check
 # (1.1.0's and 1.1.1's own copies say 24: the mod builder reads a request with this branch's).
-MOST = 32
+MOST = 64
 
 
 def read(tag: str, mods: str) -> list[tuple[str, str]]:
