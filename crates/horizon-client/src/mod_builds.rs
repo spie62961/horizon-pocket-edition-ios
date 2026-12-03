@@ -182,7 +182,7 @@ fn needs_full_in(list: &std::collections::BTreeMap<String, Older>, mods: &[Strin
 }
 
 /// The most mods a build takes (the service's own limit is its to change; this is the app's).
-pub const MOST_MODS: usize = 24;
+pub const MOST_MODS: usize = 64;
 
 /// The service's address, without a slash at its end; None when this build has none.
 pub fn service() -> Option<&'static str> {
