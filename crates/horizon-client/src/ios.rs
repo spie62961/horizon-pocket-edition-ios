@@ -48,6 +48,7 @@ pub fn window_attributes(
 ) -> winit::window::WindowAttributes {
     use winit::platform::ios::{ScreenEdge, WindowAttributesExtIOS};
     attributes
+        .with_prefers_status_bar_hidden(true)
         .with_prefers_home_indicator_hidden(false)
         .with_preferred_screen_edges_deferring_system_gestures(ScreenEdge::BOTTOM | ScreenEdge::TOP)
 }
