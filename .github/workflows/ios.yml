@@ -136,7 +136,8 @@ jobs:
           key: native-mixins-${{ runner.os }}-${{ hashFiles('packaging/android/native_build.sh') }}
       - name: The kept tool, when the cache has none
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.UPSTREAM_TOKEN || github.token }}
+          UPSTREAM_REPO: shopifygav222/horizon-pocket-edition-ios
         run: |
           set -euo pipefail
           rev=$(sed -n 's/^MIXINS_REV=\([0-9a-f]\{40\}\)$/\1/p' packaging/android/native_build.sh)
@@ -145,10 +146,10 @@ jobs:
             echo "horizon-mixins is in the cache"
             exit 0
           fi
-          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=horizon-mixins-kept&per_page=20" \
+          run=$(gh api "repos/$UPSTREAM_REPO/actions/artifacts?name=horizon-mixins-kept&per_page=20" \
             --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')
           if [ -n "$run" ]; then
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name horizon-mixins-kept --dir "$RUNNER_TEMP/kept"
+            gh run download "$run" --repo "$UPSTREAM_REPO" --name horizon-mixins-kept --dir "$RUNNER_TEMP/kept"
             mkdir -p "$HOME/.cache"
             tar -C "$HOME/.cache" -xzf "$RUNNER_TEMP/kept/starling-native-linux-x64.tar.gz"
           fi
